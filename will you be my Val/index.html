@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+    transition: 0.5s;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    max-width: 400px;
+    width: 90%;
+}
+
+.hidden { display: none; }
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover { transform: scale(1.1); }
+
+.yes { background-color: #ff4d6d; color: white; }
+.no { background-color: gray; color: white; position: absolute; }
+
+h1 { color: #ff4d6d; }
+
+.teddy { font-size: 60px; }
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+.hugging {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: hugBounce 2s ease-in-out infinite;
+}
+
+@keyframes hugBounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="dodgeSound">
+    <source src="dodge.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="popSound">
+    <source src="pop.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="container" id="page1">
+    <div class="teddy">🧸</div>
+    <h1>Hey Beautiful 💕</h1>
+    <p>I have something important to ask you...</p>
+    <button class="yes" onclick="goQuestion()">Click to Continue</button>
+</div>
+
+<!-- QUESTION PAGE -->
+<div class="container hidden" id="questionPage">
+    <div class="teddy">🧸</div>
+    <h1>Will you be my Valentine? 💖</h1>
+    <button class="yes" onclick="yesFlow()">Yes ❤️</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()">No 💔</button>
+</div>
+
+<!-- YES FLOW 1 -->
+<div class="container hidden" id="yes1">
+    <h1>You just made me the happiest man alive 💕</h1>
+    <p>This Valentine’s Day is ours.</p>
+    <button class="yes" onclick="yes2()">Continue ❤️</button>
+</div>
+
+<!-- YES FLOW 2 -->
+<div class="container hidden" id="yes2">
+    <h1>From the day I met you...</h1>
+    <p>
+        You’ve been my peace, my laughter, my favorite person.
+        Every moment with you feels different.
+    </p>
+    <button class="yes" onclick="yes3()">One Last Thing 💘</button>
+</div>
+
+<!-- YES FLOW FINAL -->
+<div class="container hidden" id="yes3">
+    <div class="hugging">
+        🧸❤️🧸
+    </div>
+    <h1>I choose you. Today. Tomorrow. Always. ❤️</h1>
+</div>
+
+<!-- FINAL NO PAGE -->
+<div class="container hidden" id="finalNo">
+    <h1>My villain origin story starts today 😭</h1>
+    <p>But I still like you though...</p>
+    <button class="yes" onclick="goQuestion()">Try Again 😌</button>
+</div>
+
+<script>
+
+const bgMusic = document.getElementById("bgMusic");
+const dodgeSound = document.getElementById("dodgeSound");
+const popSound = document.getElementById("popSound");
+
+function goQuestion() {
+    hideAll();
+    document.getElementById("questionPage").classList.remove("hidden");
+}
+
+function yesFlow() {
+    popSound.play();
+    bgMusic.volume = 0.6;
+    bgMusic.play();
+    hideAll();
+    document.getElementById("yes1").classList.remove("hidden");
+    startHearts();
+}
+
+function yes2() {
+    hideAll();
+    document.getElementById("yes2").classList.remove("hidden");
+}
+
+function yes3() {
+    hideAll();
+    document.getElementById("yes3").classList.remove("hidden");
+}
+
+function moveNo() {
+    dodgeSound.currentTime = 0;
+    dodgeSound.play();
+
+    const btn = document.getElementById("noBtn");
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+function hideAll() {
+    document.querySelectorAll(".container").forEach(c => c.classList.add("hidden"));
+}
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }, 400);
+}
+
+</script>
+
+</body>
+</html>
